@@ -1,6 +1,6 @@
 # QTrip QA Automation – Selenium + TestNG
 
-End-to-end test automation framework for **QTrip**, a travel/adventure booking website, built with **Java, Selenium WebDriver, TestNG, Apache POI and Extent Reports**.
+End-to-end test automation framework for **QTrip**, a travel/adventure booking website – **UI tests** with Java, Selenium WebDriver, TestNG, Apache POI and Extent Reports, plus **API tests** with Rest Assured.
 
 **Result: 4 test cases × 3 data sets = 12/12 passing**, with a single HTML Extent report (screenshots attached) per run.
 
@@ -14,6 +14,25 @@ End-to-end test automation framework for **QTrip**, a travel/adventure booking w
 | 04 | Booking history | Reliability Flow | Book 3 different adventures and verify all 3 appear in the booking history |
 
 Each test runs once per row of its Excel sheet (`@DataProvider`), with `priority` 1–4 and a `description`.
+
+## API tests (Rest Assured)
+
+Package `qtriptest.APITests`, TestNG group **`API Tests`**, backend `https://qtrip-backend.labs.crio.do/api/v1`. **4/4 passing.**
+
+| Test | Type | What it verifies |
+|---|---|---|
+| `testCase_API_01` | Positive | Register a unique user (201), log in (201), response has `success = true`, `token` and user `id` |
+| `testCase_API_02` | Positive | `GET /cities?q=beng` → 200, exactly 1 result, description contains "100+ Places", **JSON schema validation** (`jsonSchemas/TestCase_02_Schema.json`) |
+| `testCase_API_03` | E2E | Register + login → `POST /reservations/new` with Bearer token (200) → `GET /reservations` contains the new booking |
+| `testCase_API_04` | Negative | Registering the same email twice → 400 with `"Email already exists"` |
+
+`ApiBase` holds the base URI and reusable `register` / `login` helpers; every run uses a UUID-based email, so tests are repeatable. Bookings use a future date (the API rejects past dates).
+
+Run only the API tests:
+
+```bash
+./gradlew test --tests 'qtriptest.APITests.*'
+```
 
 ## Framework design
 
@@ -43,7 +62,8 @@ app/
     ├── testng.xml
     ├── pages/   HomePage, RegisterPage, LoginPage, AdventurePage,
     │            AdventureDetailsPage, HistoryPage
-    └── tests/   testCase_01 … testCase_04, TestCases (unit tests, disabled)
+    ├── tests/   testCase_01 … testCase_04, TestCases (unit tests, disabled)
+    └── APITests/ ApiBase, testCase_API_01 … testCase_API_04
 ```
 
 ## Running
@@ -58,4 +78,4 @@ app/
 
 ## Tech stack
 
-Java · Selenium WebDriver 4 · TestNG 7 · Apache POI 5 · Extent Reports 2 · Gradle
+Java · Selenium WebDriver 4 · TestNG 7 · Rest Assured 5 · JSON Schema Validator · Apache POI 5 · Extent Reports 2 · Gradle
