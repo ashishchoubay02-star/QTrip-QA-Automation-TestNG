@@ -3,8 +3,9 @@ package qtriptest.tests;
 import java.net.MalformedURLException;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import qtriptest.DP;
 import qtriptest.DriverSingleton;
@@ -12,10 +13,11 @@ import qtriptest.pages.HomePage;
 import qtriptest.pages.LoginPage;
 import qtriptest.pages.RegisterPage;
 
+@Listeners(qtriptest.ReportListener.class)
 public class testCase_01 {
     static RemoteWebDriver driver;
 
-    @BeforeClass(alwaysRun = true)
+    @BeforeTest(alwaysRun = true)
     public static void createDriver() throws MalformedURLException {
         driver = DriverSingleton.getDriver();
     }
@@ -29,6 +31,7 @@ public class testCase_01 {
         LoginPage login = new LoginPage(driver);
 
         // Step 1: Home page -> Register
+        home.logoutIfLoggedIn();
         home.navigateToHomePage();
         home.clickRegister();
 
@@ -47,7 +50,7 @@ public class testCase_01 {
         Assert.assertTrue(home.isUserLoggedOut(), "User is still logged in after logout");
     }
 
-    @AfterClass(alwaysRun = true)
+    @AfterSuite(alwaysRun = true)
     public static void quitDriver() {
         DriverSingleton.quitDriver();
     }
