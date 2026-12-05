@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <!-- report theme: standard / dark -->
+        <theme>standard</theme>
+
+        <encoding>UTF-8</encoding>
+
+        <!-- browser tab title -->
+        <documentTitle>QTrip Regression Suite</documentTitle>
+
+        <!-- report name shown at the top -->
+        <reportName>Regression test for QTrip</reportName>
+
+        <reportHeadline>Automation results - QTrip</reportHeadline>
+
+        <dateFormat>yyyy-MM-dd</dateFormat>
+        <timeFormat>HH:mm:ss</timeFormat>
+
+        <scripts>
+            <![CDATA[
+            ]]>
+        </scripts>
+        <styles>
+            <![CDATA[
+            ]]>
+        </styles>
+    </configuration>
+</extentreports>
