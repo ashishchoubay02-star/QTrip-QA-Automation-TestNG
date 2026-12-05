@@ -1,5 +1,7 @@
 package qtriptest.pages;
 
+import qtriptest.SeleniumWrapper;
+
 import java.util.UUID;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -33,7 +35,7 @@ public class RegisterPage {
 
     public void navigateToRegisterPage() {
         if (!driver.getCurrentUrl().contains("/pages/register")) {
-            driver.get(url);
+            SeleniumWrapper.navigate(driver, url);
         }
     }
 
@@ -52,13 +54,10 @@ public class RegisterPage {
             }
         }
 
-        usernameTextBox.clear();
-        usernameTextBox.sendKeys(userName);
-        passwordTextBox.clear();
-        passwordTextBox.sendKeys(password);
-        confirmPasswordTextBox.clear();
-        confirmPasswordTextBox.sendKeys(confirmPassword);
-        registerNowButton.click();
+        SeleniumWrapper.sendKeys(usernameTextBox, userName);
+        SeleniumWrapper.sendKeys(passwordTextBox, password);
+        SeleniumWrapper.sendKeys(confirmPasswordTextBox, confirmPassword);
+        SeleniumWrapper.click(registerNowButton, driver);
 
         lastGeneratedUsername = userName;
 

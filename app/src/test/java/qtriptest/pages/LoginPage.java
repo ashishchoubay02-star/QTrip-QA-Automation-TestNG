@@ -1,5 +1,7 @@
 package qtriptest.pages;
 
+import qtriptest.SeleniumWrapper;
+
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.FindBy;
@@ -26,17 +28,15 @@ public class LoginPage {
 
     public void navigateToLoginPage() {
         if (!driver.getCurrentUrl().contains("/pages/login")) {
-            driver.get(url);
+            SeleniumWrapper.navigate(driver, url);
         }
     }
 
     public boolean performLogin(String userName, String password) {
         navigateToLoginPage();
-        usernameTextBox.clear();
-        usernameTextBox.sendKeys(userName);
-        passwordTextBox.clear();
-        passwordTextBox.sendKeys(password);
-        loginButton.click();
+        SeleniumWrapper.sendKeys(usernameTextBox, userName);
+        SeleniumWrapper.sendKeys(passwordTextBox, password);
+        SeleniumWrapper.click(loginButton, driver);
 
         // Login successful => login page se redirect ho jata hai
         return waitForUrl("/pages/login", false);
